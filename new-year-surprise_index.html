@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#100b18">
+    <meta name="description" content="A little New Year surprise, made just for you.">
+    <title>A Little Surprise · 2027</title>
+    <link rel="icon" type="image/png" href="assets/favicon.png">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <canvas class="sky" id="sky" aria-hidden="true"></canvas>
+    <div class="grain" aria-hidden="true"></div>
+
+    <main>
+      <section class="opening" id="opening" aria-labelledby="opening-title">
+        <div class="opening__topline"><span class="topline-dot"></span> A NEW YEAR, A LITTLE MORE MAGIC</div>
+        <div class="year-art" aria-hidden="true">
+          <span class="year-art__halo"></span>
+          <span class="year-art__year">2027</span>
+          <span class="year-art__spark year-art__spark--one">✦</span>
+          <span class="year-art__spark year-art__spark--two">✧</span>
+          <span class="year-art__spark year-art__spark--three">✧</span>
+        </div>
+        <div class="opening__copy">
+          <p class="eyebrow">A moment, just for you</p>
+          <h1 id="opening-title">A LITTLE SURPRISE<br>IS WAITING FOR YOU<span class="gold-dot">.</span></h1>
+          <p class="opening__note">Something lovely is about to begin.</p>
+          <button class="open-button" id="open-surprise" type="button">
+            <span>OPEN YOUR SURPRISE</span><span class="open-button__heart" aria-hidden="true">♥</span>
+          </button>
+        </div>
+        <div class="opening__footer"><span>MADE WITH LOVE</span><span class="footer-star">✦</span><span>FOR YOU</span></div>
+      </section>
+
+      <section class="greeting" id="greeting" aria-labelledby="greeting-title" hidden>
+        <div class="greeting__intro">
+          <div class="greeting__seal" aria-hidden="true"><span>✦</span></div>
+          <p class="eyebrow greeting__eyebrow">A wish for your next chapter</p>
+          <p class="dear" id="recipient">Dear Someone Special <span aria-hidden="true">❤️</span></p>
+          <h2 id="greeting-title" tabindex="-1">Happy New Year<br><span>2027</span></h2>
+          <span class="greeting__rule" aria-hidden="true"><i></i> ✦ <i></i></span>
+          <p class="message">May this New Year bring endless happiness, beautiful memories, success and everything your heart wishes for. Keep smiling and shining!</p>
+        </div>
+
+        <div class="media-card" id="media-card">
+          <div class="media-card__heading">
+            <span class="media-card__overline">A LITTLE MORE MAGIC</span>
+            <span class="media-card__ornament" aria-hidden="true">✧</span>
+          </div>
+          <div class="video-frame" id="video-shell" hidden>
+            <video id="greeting-video" playsinline preload="none" aria-label="New Year fireworks greeting video"></video>
+            <div class="video-controls" aria-label="Video controls">
+              <button class="icon-button" id="play-toggle" type="button" aria-label="Play video" aria-pressed="false">
+                <span class="control-icon" id="play-icon" aria-hidden="true">▶</span>
+                <span class="control-label" id="play-label">Play</span>
+              </button>
+              <button class="icon-button" id="mute-toggle" type="button" aria-label="Unmute video" aria-pressed="true">
+                <span class="control-icon" id="mute-icon" aria-hidden="true">♪</span>
+                <span class="control-label" id="mute-label">Sound off</span>
+              </button>
+            </div>
+            <p class="video-status" id="video-status" aria-live="polite"></p>
+          </div>
+          <p class="media-note" id="media-note" hidden>
+            Your fireworks film will appear here. Add your own video as
+            <code>assets/new-year-video.mp4</code> to bring this moment to life.
+          </p>
+          <button class="music-button" id="music-toggle" type="button" aria-label="Turn background music on" aria-pressed="false" hidden>
+            <span class="music-button__icon" aria-hidden="true">♫</span>
+            <span id="music-label">Music off</span>
+          </button>
+          <audio id="background-music" loop preload="none"></audio>
+          <p class="media-card__footnote">A little sparkle to carry into the year ahead</p>
+        </div>
+
+        <footer class="greeting__footer">HERE’S TO EVERYTHING BEAUTIFUL AHEAD <span aria-hidden="true">✦</span></footer>
+      </section>
+    </main>
+    <div class="live-region" id="announcement" aria-live="polite" aria-atomic="true"></div>
+  </body>
+</html>
