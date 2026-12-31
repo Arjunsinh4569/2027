@@ -1,84 +1,182 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <meta name="theme-color" content="#100b18">
-    <meta name="description" content="A little New Year surprise, made just for you.">
-    <title>A Little Surprise · 2027</title>
-    <link rel="icon" type="image/png" href="assets/favicon.png">
-    <link rel="stylesheet" href="style.css">
-    <script src="script.js" defer></script>
-  </head>
-  <body>
-    <canvas class="sky" id="sky" aria-hidden="true"></canvas>
-    <div class="grain" aria-hidden="true"></div>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Surprise | 2027</title>
+<meta name="theme-color" content="#090617">
 
-    <main>
-      <section class="opening" id="opening" aria-labelledby="opening-title">
-        <div class="opening__topline"><span class="topline-dot"></span> A NEW YEAR, A LITTLE MORE MAGIC</div>
-        <div class="year-art" aria-hidden="true">
-          <span class="year-art__halo"></span>
-          <span class="year-art__year">2027</span>
-          <span class="year-art__spark year-art__spark--one">✦</span>
-          <span class="year-art__spark year-art__spark--two">✧</span>
-          <span class="year-art__spark year-art__spark--three">✧</span>
-        </div>
-        <div class="opening__copy">
-          <p class="eyebrow">A moment, just for you</p>
-          <h1 id="opening-title">A LITTLE SURPRISE<br>IS WAITING FOR YOU<span class="gold-dot">.</span></h1>
-          <p class="opening__note">Something lovely is about to begin.</p>
-          <button class="open-button" id="open-surprise" type="button">
-            <span>OPEN YOUR SURPRISE</span><span class="open-button__heart" aria-hidden="true">♥</span>
-          </button>
-        </div>
-        <div class="opening__footer"><span>MADE WITH LOVE</span><span class="footer-star">✦</span><span>FOR YOU</span></div>
-      </section>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  min-height:100vh;
+  background:radial-gradient(ellipse at top,#30204e 0%,#100b25 48%,#05040d 100%);
+  color:#fff;
+  font-family:Georgia,serif;
+  overflow-x:hidden;
+}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+.stars{
+ position:fixed;inset:0;pointer-events:none;opacity:.5;
+ background-image:radial-gradient(#fff 1px,transparent 1px);
+ background-size:53px 53px;z-index:0;
+}
+main{
+ position:relative;z-index:2;min-height:100vh;
+ display:flex;align-items:center;justify-content:center;
+ padding:28px 18px;text-align:center;
+}
+.panel{
+ width:min(100%,650px);padding:45px 25px;
+ border:1px solid rgba(231,194,125,.3);
+ border-radius:24px;
+ background:rgba(16,10,35,.72);
+ box-shadow:0 0 70px rgba(174,112,255,.13);
+ backdrop-filter:blur(12px);
+}
+.eyebrow{
+ color:#e7c27d;letter-spacing:3px;
+ font-size:12px;text-transform:uppercase;line-height:2;
+}
+h1{
+ font-size:clamp(36px,8vw,65px);
+ line-height:1.12;margin:24px 0 18px;
+ color:#f7e4bd;font-weight:normal;
+}
+.subtitle{color:#c8bddb;font-size:17px;line-height:1.7}
+.name{color:#f6d58e;font-style:italic}
+button{
+ margin-top:30px;padding:16px 26px;border:0;
+ border-radius:40px;background:linear-gradient(135deg,#f5d58c,#c58b42);
+ color:#211329;font-weight:bold;font-size:14px;
+ letter-spacing:1px;cursor:pointer;
+ box-shadow:0 8px 30px #d9a54b44;
+ transition:.25s;
+}
+button:hover{transform:translateY(-3px);box-shadow:0 10px 40px #d9a54b77}
+button:active{transform:scale(.97)}
+.foot{margin-top:28px;color:#a99ab9;font-size:12px;letter-spacing:2px}
+.hidden{display:none!important}
+.video-wrap{margin-top:26px}
+video{
+ width:100%;max-height:65vh;border-radius:16px;
+ background:#000;border:1px solid #b68a5144;
+}
+.greeting{font-size:clamp(29px,6vw,46px)}
+#message{margin-top:15px}
+@media(max-width:480px){
+ .panel{padding:36px 19px}
+ .subtitle{font-size:15px}
+ button{font-size:12px;padding:15px 20px}
+}
+</style>
+</head>
 
-      <section class="greeting" id="greeting" aria-labelledby="greeting-title" hidden>
-        <div class="greeting__intro">
-          <div class="greeting__seal" aria-hidden="true"><span>✦</span></div>
-          <p class="eyebrow greeting__eyebrow">A wish for your next chapter</p>
-          <p class="dear" id="recipient">Dear Someone Special <span aria-hidden="true">❤️</span></p>
-          <h2 id="greeting-title" tabindex="-1">Happy New Year<br><span>2027</span></h2>
-          <span class="greeting__rule" aria-hidden="true"><i></i> ✦ <i></i></span>
-          <p class="message">May this New Year bring endless happiness, beautiful memories, success and everything your heart wishes for. Keep smiling and shining!</p>
-        </div>
+<body>
+<div class="stars"></div>
+<canvas id="fireworks"></canvas>
 
-        <div class="media-card" id="media-card">
-          <div class="media-card__heading">
-            <span class="media-card__overline">A LITTLE MORE MAGIC</span>
-            <span class="media-card__ornament" aria-hidden="true">✧</span>
-          </div>
-          <div class="video-frame" id="video-shell" hidden>
-            <video id="greeting-video" playsinline preload="none" aria-label="New Year fireworks greeting video"></video>
-            <div class="video-controls" aria-label="Video controls">
-              <button class="icon-button" id="play-toggle" type="button" aria-label="Play video" aria-pressed="false">
-                <span class="control-icon" id="play-icon" aria-hidden="true">▶</span>
-                <span class="control-label" id="play-label">Play</span>
-              </button>
-              <button class="icon-button" id="mute-toggle" type="button" aria-label="Unmute video" aria-pressed="true">
-                <span class="control-icon" id="mute-icon" aria-hidden="true">♪</span>
-                <span class="control-label" id="mute-label">Sound off</span>
-              </button>
-            </div>
-            <p class="video-status" id="video-status" aria-live="polite"></p>
-          </div>
-          <p class="media-note" id="media-note" hidden>
-            Your fireworks film will appear here. Add your own video as
-            <code>assets/new-year-video.mp4</code> to bring this moment to life.
-          </p>
-          <button class="music-button" id="music-toggle" type="button" aria-label="Turn background music on" aria-pressed="false" hidden>
-            <span class="music-button__icon" aria-hidden="true">♫</span>
-            <span id="music-label">Music off</span>
-          </button>
-          <audio id="background-music" loop preload="none"></audio>
-          <p class="media-card__footnote">A little sparkle to carry into the year ahead</p>
-        </div>
+<main>
+<section class="panel" id="welcome">
+ <div class="eyebrow">✦ A New Year, A Little More Magic ✦</div>
+ <p class="subtitle" style="margin-top:18px">A moment, just for you</p>
+ <h1>A LITTLE SURPRISE<br>IS WAITING FOR YOU.</h1>
+ <p class="subtitle">Something lovely is about to begin.</p>
+ <button id="openBtn">OPEN YOUR SURPRISE ♥</button>
+ <div class="foot">MADE WITH LOVE ✦ FOR YOU</div>
+</section>
 
-        <footer class="greeting__footer">HERE’S TO EVERYTHING BEAUTIFUL AHEAD <span aria-hidden="true">✦</span></footer>
-      </section>
-    </main>
-    <div class="live-region" id="announcement" aria-live="polite" aria-atomic="true"></div>
-  </body>
+<section class="panel hidden" id="surprise">
+ <div class="eyebrow">✦ HAPPY NEW YEAR 2027 ✦</div>
+ <h1 class="greeting">Dear <span class="name" id="person">Friend</span>,</h1>
+ <p class="subtitle" id="message">
+ May this new year bring you happiness, beautiful memories,
+ endless smiles and everything your heart wishes for.
+ </p>
+ <div class="video-wrap">
+  <video id="myVideo" controls playsinline preload="metadata">
+   <source src="assets/new-year-video.mp4" type="video/mp4">
+   Your browser does not support video playback.
+  </video>
+ </div>
+ <p class="foot">A NEW CHAPTER • A BEAUTIFUL BEGINNING</p>
+</section>
+</main>
+
+<script>
+const params = new URLSearchParams(window.location.search);
+const rawName = params.get("name");
+const personName = rawName && rawName.trim() ? rawName.trim().slice(0,60) : "Friend";
+
+document.getElementById("person").textContent = personName;
+
+const canvas = document.getElementById("fireworks");
+const ctx = canvas.getContext("2d");
+let w,h,particles=[],running=true;
+
+function resize(){
+  w=canvas.width=window.innerWidth*devicePixelRatio;
+  h=canvas.height=window.innerHeight*devicePixelRatio;
+}
+window.addEventListener("resize",resize);
+resize();
+
+function burst(x,y){
+ const colors=["#ffd780","#ff9cce","#bca4ff","#ffffff","#ffbd69"];
+ for(let i=0;i<75;i++){
+  const angle=Math.random()*Math.PI*2;
+  const speed=1.5+Math.random()*5;
+  particles.push({
+   x:x,y:y,
+   vx:Math.cos(angle)*speed,
+   vy:Math.sin(angle)*speed,
+   life:1,
+   color:colors[Math.floor(Math.random()*colors.length)],
+   size:1+Math.random()*2.5
+  });
+ }
+}
+
+function animate(){
+ if(!running)return;
+ ctx.clearRect(0,0,w,h);
+ particles=particles.filter(p=>p.life>0);
+ particles.forEach(p=>{
+  p.x+=p.vx*devicePixelRatio;
+  p.y+=p.vy*devicePixelRatio;
+  p.vy+=0.025*devicePixelRatio;
+  p.life-=0.012;
+  ctx.globalAlpha=Math.max(0,p.life);
+  ctx.fillStyle=p.color;
+  ctx.beginPath();
+  ctx.arc(p.x,p.y,p.size*devicePixelRatio,0,Math.PI*2);
+  ctx.fill();
+ });
+ ctx.globalAlpha=1;
+ requestAnimationFrame(animate);
+}
+animate();
+
+function randomBurst(){
+ burst(Math.random()*w,Math.random()*h*.65);
+}
+setInterval(randomBurst,850);
+
+document.getElementById("openBtn").addEventListener("click",()=>{
+ document.getElementById("welcome").classList.add("hidden");
+ document.getElementById("surprise").classList.remove("hidden");
+
+ for(let i=0;i<5;i++){
+  setTimeout(randomBurst,i*350);
+ }
+ window.scrollTo({top:0,behavior:"smooth"});
+
+ const video=document.getElementById("myVideo");
+ video.play().catch(()=>{
+  // User can press the video play button if autoplay is blocked.
+ });
+});
+</script>
+</body>
 </html>
